@@ -421,12 +421,11 @@ function build_wheel_cmd {
 		echo "Control the DATA"
 		tar xzvf gdal-${GDAL_VERSION}.tar.gz
 		cd gdal-${GDAL_VERSION}
-        # 1. setup.py: append +<GDAL_FIX_VERSION> to version string
-        sed -i "s/version = '${GDAL_VERSION}'/version = '${GDAL_VERSION}+${GDAL_FIX_VERSION}'/" setup.py
-        # 2. setup.py: strip '+...' before splitting bindings_version
-        sed -i "s/gdal_python_version = \[int(x) for x in bindings_version\.split('\.')\]/gdal_python_version = [int(x) for x in bindings_version.split('+')[0].split('.')]/" setup.py
-        # 3. osgeo/__init__.py: strip '+...' before splitting __version__ (split across two lines)
-        sed -i "s/gdal_version = tuple(int(s) for s in str(__version__)\.split('\.') if s\.isdigit())\[:3\]/gdal_version = tuple(int(s) for s in str(__version__).split('+')[0].split('.') if s.isdigit())[:3]/" osgeo/__init__.py
+        # 1. setup.py
+        sed -i.bak "s/version = '${GDAL_VERSION}'/version = '${GDAL_VERSION}+${GDAL_FIX_VERSION}'/" setup.py && rm -f setup.py.bak
+sed -i.bak "s/gdal_python_version = \[int(x) for x in bindings_version\.split('\.')\]/gdal_python_version = [int(x) for x in bindings_version.split('+')[0].split('.')]/" setup.py && rm -f setup.py.bak
+        # 3. osgeo/__init__.py
+        sed -i.bak "s/gdal_version = tuple(int(s) for s in str(__version__)\.split('\.') if s\.isdigit())\[:3\]/gdal_version = tuple(int(s) for s in str(__version__).split('+')[0].split('.') if s.isdigit())[:3]/" osgeo/__init__.py && rm -f osgeo/__init__.py.bak
         sleep 5
 		$cmd $wheelhouse
 	fi
