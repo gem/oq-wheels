@@ -423,6 +423,7 @@ function build_wheel_cmd {
 		cd gdal-${GDAL_VERSION}
         sed -i "s/version = '3\.13\.3'/version = '3.13.3+gem261118'/" setup.py
         pwd
+        sed -i "s/gdal_version = tuple(int(s) for s in str(__version__)\.split('\.') if s\.isdigit())\[:3\]/gdal_version = tuple(int(s) for s in str(__version__).split(\n    '+')[0].split('.') if s.isdigit())[:3]/" osgeo/__init__.py
 		$cmd $wheelhouse
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
