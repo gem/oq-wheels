@@ -17,7 +17,7 @@ Those distributions, or "wheels", include GDAL, Fiona, pyproj, geopandas and pyo
    ```
 
 3. **Update the version** according to the repository type:
-   - **GDAL:** Update the `VERSION` file located in the repository root.
+   - **GDAL:** Update the `GDAL_VERSION` and `GDAL_FIX_VERSION` variables on env_vars file.
    - **Other repositories:** Update the version inside the `__init__.py` file.
 
    > **Important (`geopandas` and `pyogrio`):** While tagging is always required, for `geopandas` and `pyogrio` the version bump **must** be committed in a dedicated, standalone commit containing only that change, and the tag must be applied to that specific commit:
