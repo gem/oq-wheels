@@ -416,14 +416,14 @@ function build_wheel_cmd {
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
-		#pip download GDAL==${GDAL_VERSION}
-		#echo "Control the DATA"
-		#tar xzvf gdal-${GDAL_VERSION}.tar.gz
-		#cd gdal-${GDAL_VERSION}
-        sleep 60
+		export GDAL==${GDAL_VERSION}
+		pip download GDAL==${GDAL_VERSION}
+		echo "Control the DATA"
+		tar xzvf gdal-${GDAL_VERSION}.tar.gz
+		cd gdal-${GDAL_VERSION}
+        sed -i "s/version = '3\.13\.3'/version = '3.13.3+gem261118'/" setup.py
         pwd
-    	(cd $repo_dir/swig/python && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
-		#$cmd $wheelhouse
+		$cmd $wheelhouse
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
