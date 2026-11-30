@@ -419,7 +419,6 @@ function build_wheel_cmd {
 		export GDAL==${GDAL_VERSION}
 		pip download GDAL==${GDAL_VERSION}
 		echo "Control the DATA"
-        cd $HOME
 		tar xzvf gdal-${GDAL_VERSION}.tar.gz
 		cd gdal-${GDAL_VERSION}
         # 1. setup.py: append +<GDAL_FIX_VERSION> to version string
