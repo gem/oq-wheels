@@ -264,7 +264,12 @@ function build_gdal {
    # else
    #     GEOS_CONFIG="-DGDAL_USE_GEOS=ON"
    # fi
-
+    
+    local py_exe
+    py_exe=$(python -c "import sys; print(sys.executable)")
+	local cur_dir
+    cur_dir=$(pwd)
+    echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
     local cmake=cmake
     fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
     (cd gdal-${GDAL_VERSION}
@@ -297,7 +302,13 @@ function build_gdal {
     -DGDAL_ENABLE_DRIVER_PNG=ON \
     -DGDAL_ENABLE_DRIVER_OGCAPI=OFF \
     -DOGR_ENABLE_DRIVER_GPKG=ON \
-    -DBUILD_PYTHON_BINDINGS=OFF \
+    -DBUILD_PYTHON_BINDINGS=ON \
+    -DPython_EXECUTABLE="${py_exe}" \
+    -DPython3_EXECUTABLE="${py_exe}" \
+    -DPython_FIND_VIRTUALENV=FIRST \
+    -DPython3_FIND_VIRTUALENV=FIRST \
+    -DPython_FIND_FRAMEWORK=NEVER \
+    -DPython3_FIND_FRAMEWORK=NEVER \
     -DBUILD_JAVA_BINDINGS=OFF \
     -DBUILD_CSHARP_BINDINGS=OFF \
     -DGDAL_USE_SFCGAL=OFF \
@@ -417,16 +428,9 @@ function build_wheel_cmd {
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
 		export GDAL==${GDAL_VERSION}
-		pip download GDAL==${GDAL_VERSION}
-		echo "Control the DATA"
-		tar xzvf gdal-${GDAL_VERSION}.tar.gz
-		cd gdal-${GDAL_VERSION}
-        # 1. setup.py
-        sed -i.bak "s/version = '${GDAL_VERSION}'/version = '${GDAL_VERSION}+${GDAL_FIX_VERSION}'/" setup.py && rm -f setup.py.bak
-sed -i.bak "s/gdal_python_version = \[int(x) for x in bindings_version\.split('\.')\]/gdal_python_version = [int(x) for x in bindings_version.split('+')[0].split('.')]/" setup.py && rm -f setup.py.bak
-        # 3. osgeo/__init__.py
-        sed -i.bak "s/gdal_version = tuple(int(s) for s in str(__version__)\.split('\.') if s\.isdigit())\[:3\]/gdal_version = tuple(int(s) for s in str(__version__).split('+')[0].split('.') if s.isdigit())[:3]/" osgeo/__init__.py && rm -f osgeo/__init__.py.bak
+		cd 
         sleep 5
+		cd build/swig/python
 		$cmd $wheelhouse
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
