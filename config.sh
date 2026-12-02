@@ -327,8 +327,7 @@ function build_gdal {
     -DGDAL_ENABLE_DRIVER_NETCDF=ON
     cmake --build . -j4
     (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi)
-    if [ -n "$IS_OSX" ]; then
-    else
+    if [ -z "$IS_OSX" ]; then
 	    strip -v --strip-unneeded ${BUILD_PREFIX}/lib/libgdal.so.* || true
         strip -v --strip-unneeded ${BUILD_PREFIX}/lib64/libgdal.so.* || true
     fi
