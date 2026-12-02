@@ -69,7 +69,8 @@ jobs:
           bash -x .github/workflows/build.sh
       - name: Setup upterm session
         uses: owenthereal/action-upterm@v2
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) || (github.event_name == 'pull_request') }}
+        #if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) || (github.event_name == 'pull_request') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) }}
         with:
           ## Shut down the server if unconnected after 60 minutes.
           wait-timeout-minutes: 120
