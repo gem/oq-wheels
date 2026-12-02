@@ -420,13 +420,6 @@ function build_wheel_cmd {
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
-       local py_exe
-       py_exe=$(python -c "import sys; print(sys.executable)")
-       "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel
-	   local cur_dir
-       cur_dir=$(pwd)
-       echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
-	   export GDAL==${GDAL_VERSION}
 	   cd swig/python
 	   $cmd $wheelhouse
 	fi
