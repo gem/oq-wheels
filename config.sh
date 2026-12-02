@@ -276,7 +276,7 @@ function build_gdal {
     else
 	   export GDAL==${GDAL_VERSION}
        fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
-       (cd gdal-${GDAL_VERSION})
+       cd gdal-${GDAL_VERSION}
 	fi
 	mkdir build
 	cd build
@@ -326,7 +326,7 @@ function build_gdal {
     -DGDAL_USE_NETCDF=ON \
     -DGDAL_ENABLE_DRIVER_NETCDF=ON
     cmake --build . -j4
-    (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi))
+    (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi)
     if [ -n "$IS_OSX" ]; then
         :
     else
