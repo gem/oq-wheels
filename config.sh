@@ -273,7 +273,6 @@ function build_gdal {
 	if [ "$REPO_DIR" == "gdal" ]; then
 		export GDAL==${GDAL_VERSION}
 		cd gdal
-        git log -1
     else
 	   export GDAL==${GDAL_VERSION}
        fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
@@ -438,9 +437,9 @@ function build_wheel_cmd {
        cur_dir=$(pwd)
        echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
 		export GDAL==${GDAL_VERSION}
-		cd 
-        sleep 5
-		cd build/swig/python
+		cd
+        sleep 1800
+		cd swig/python
 		$cmd $wheelhouse
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then

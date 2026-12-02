@@ -16,17 +16,20 @@ echo "::group::Get code of project: $REPO_DIR"
   fi
   if [[ "$REPO_DIR" == "Fiona" ]]; then
 	  git clone https://github.com/gem/Fiona.git
+	  git config --global --add safe.directory "*"
 	  cd Fiona
 	  git checkout ${BUILD_COMMIT}
   fi
   if [[ "$REPO_DIR" == "pyproj" ]]; then
 	  git clone https://github.com/gem/pyproj.git
+	  git config --global --add safe.directory "*"
 	  cd pyproj
 	  git checkout ${BUILD_COMMIT}
   fi
   if [[ "$REPO_DIR" == "gdal" ]]; then
 	  git clone https://github.com/gem/gdal.git
 	  cd gdal
+	  git config --global --add safe.directory "*"
 	  git checkout ${BUILD_COMMIT}
 	  # No such file or directory for GDAL 3.6.4
 	  ls swig/python
@@ -34,6 +37,7 @@ echo "::group::Get code of project: $REPO_DIR"
   if [[ "$REPO_DIR" == "psutil" ]]; then
 	  git clone https://github.com/gem/psutil.git
 	  cd psutil
+	  git config --global --add safe.directory "*"
 	  git checkout ${BUILD_COMMIT}
   fi
   if [[ "$REPO_DIR" == "pyogrio" ]]; then
