@@ -273,6 +273,7 @@ function build_gdal {
 	if [ "$REPO_DIR" == "gdal" ]; then
 		export GDAL==${GDAL_VERSION}
 		cd gdal
+        git log -1
     else
 	   export GDAL==${GDAL_VERSION}
        fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
@@ -327,7 +328,6 @@ function build_gdal {
     cmake --build . -j4
     (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi)
     if [ -n "$IS_OSX" ]; then
-        :
     else
 	    strip -v --strip-unneeded ${BUILD_PREFIX}/lib/libgdal.so.* || true
         strip -v --strip-unneeded ${BUILD_PREFIX}/lib64/libgdal.so.* || true
