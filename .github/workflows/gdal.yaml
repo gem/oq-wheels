@@ -67,6 +67,13 @@ jobs:
       - name: Get code of gdal
         run: |
           bash -x .github/workflows/build.sh
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v2
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) || (github.event_name == 'pull_request') }}
+        with:
+          ## Shut down the server if unconnected after 60 minutes.
+          wait-timeout-minutes: 120
+          detached: true
       - name: Build Wheel of GDAL
         run: |
           bash -x .github/workflows/wheel.sh

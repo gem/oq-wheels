@@ -276,10 +276,11 @@ function build_gdal {
     else
 	   export GDAL==${GDAL_VERSION}
        fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
-       (cd gdal-${GDAL_VERSION}
+       (cd gdal-${GDAL_VERSION})
 	fi
 	mkdir build
 	cd build
+    sleep 2400
 	# build using cmake
     cmake .. \
     -DCMAKE_INSTALL_PREFIX="$BUILD_PREFIX" \
