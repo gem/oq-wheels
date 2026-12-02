@@ -254,25 +254,30 @@ function build_gdal {
         echo -e "/usr/local/lib64\n/usr/local/lib" > /etc/ld.so.conf.d/usr-local.conf
         ldconfig
     fi
-
     EXPAT_PREFIX=$BUILD_PREFIX
     CFLAGS="$CFLAGS -DPROJ_RENAME_SYMBOLS -g -O2"
     CXXFLAGS="$CXXFLAGS -DPROJ_RENAME_SYMBOLS -DPROJ_INTERNAL_CPP_NAMESPACE -g -O2"
-
    # if [ -n "$IS_OSX" ]; then
    #     GEOS_CONFIG="-DGDAL_USE_GEOS=OFF"
    # else
    #     GEOS_CONFIG="-DGDAL_USE_GEOS=ON"
    # fi
-    
     local py_exe
     py_exe=$(python -c "import sys; print(sys.executable)")
+    "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel
 	local cur_dir
     cur_dir=$(pwd)
     echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
+    ls -lrt
     local cmake=cmake
-    fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
-    (cd gdal-${GDAL_VERSION}
+	if [ "$REPO_DIR" == "gdal" ]; then
+		export GDAL==${GDAL_VERSION}
+		cd gdal
+    else
+	   export GDAL==${GDAL_VERSION}
+       fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
+       (cd gdal-${GDAL_VERSION}
+	fi
 	mkdir build
 	cd build
 	# build using cmake
@@ -427,6 +432,12 @@ function build_wheel_cmd {
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
+       local py_exe
+       py_exe=$(python -c "import sys; print(sys.executable)")
+       "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel
+	   local cur_dir
+       cur_dir=$(pwd)
+       echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
 		export GDAL==${GDAL_VERSION}
 		cd 
         sleep 5
