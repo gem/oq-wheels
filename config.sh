@@ -257,14 +257,12 @@ function build_gdal {
     EXPAT_PREFIX=$BUILD_PREFIX
     CFLAGS="$CFLAGS -DPROJ_RENAME_SYMBOLS -g -O2"
     CXXFLAGS="$CXXFLAGS -DPROJ_RENAME_SYMBOLS -DPROJ_INTERNAL_CPP_NAMESPACE -g -O2"
-   # if [ -n "$IS_OSX" ]; then
-   #     GEOS_CONFIG="-DGDAL_USE_GEOS=OFF"
-   # else
-   #     GEOS_CONFIG="-DGDAL_USE_GEOS=ON"
-   # fi
+    if [ -n "$IS_OSX" ]; then
+        brew install swig
+    fi
     local py_exe
     py_exe=$(python -c "import sys; print(sys.executable)")
-    "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel
+    "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel numpy==2.4.6
 	local cur_dir
     cur_dir=$(pwd)
     echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
