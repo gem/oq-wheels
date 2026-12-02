@@ -426,11 +426,9 @@ function build_wheel_cmd {
 	   local cur_dir
        cur_dir=$(pwd)
        echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
-		export GDAL==${GDAL_VERSION}
-		cd
-        sleep 1800
-		cd swig/python
-		$cmd $wheelhouse
+	   export GDAL==${GDAL_VERSION}
+	   cd swig/python
+	   $cmd $wheelhouse
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
