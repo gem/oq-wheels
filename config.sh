@@ -280,7 +280,6 @@ function build_gdal {
 	fi
 	mkdir build
 	cd build
-    sleep 2400
 	# build using cmake
     cmake .. \
     -DCMAKE_INSTALL_PREFIX="$BUILD_PREFIX" \
