@@ -471,7 +471,7 @@ function build_wheel_cmd {
 
 function build_cmd {
     local abs_wheelhouse=$1
-    python -vv -m build --no-isolation -o $abs_wheelhouse
+    python -vv -m build -o $abs_wheelhouse
 }
 
 
