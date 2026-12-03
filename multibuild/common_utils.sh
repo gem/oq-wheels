@@ -411,9 +411,9 @@ function build_index_wheel_cmd {
     if [ -n "$(is_function "pre_build")" ]; then pre_build; fi
     stop_spinner
     if [ -n "$BUILD_DEPENDS" ]; then
-        $PIP_CMD install $(pip_opts) $@ $BUILD_DEPENDS
+        $PIP_CMD install $(pip_opts) --no-build-isolation $@ $BUILD_DEPENDS
     fi
-    $PIP_CMD wheel $(pip_opts) $@ -w $wheelhouse --no-deps $project_spec
+    $PIP_CMD wheel $(pip_opts) $@ -w $wheelhouse --no-deps --no-build-isolation $project_spec
     repair_wheelhouse $wheelhouse
 }
 
