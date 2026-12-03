@@ -23,16 +23,11 @@ Those distributions, or "wheels", include GDAL, Fiona, pyproj, geopandas and pyo
    > # 1. Edit only the version file (e.g., __init__.py)
    > git add <version_file>
    > git commit -m "Bump version to v0.13.0+gemYYMMDD"
-   >
-   > # 2. Create the tag on this dedicated commit and push
-   > git tag v0.13.0+gemYYMMDD
-   > git push -u origin v0.13.0_gem
-   > git push origin --tags
    > ```
 
 5. **Create a new tag** appending `+gemYYMMDD` (e.g., `v0.13.0+gem261127`):
    ```bash
-   git tag v0.13.0+gemYYMMDD
+   git tag v0.13.0+gemYYMMDD -s -m "Bump version to v0.13.0+gemYYMMDD"
    ```
 
 6. **Push the branch and tags** to the remote repository:
