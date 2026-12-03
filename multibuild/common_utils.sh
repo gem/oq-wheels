@@ -350,7 +350,7 @@ function build_wheel_cmd {
 
 function pip_wheel_cmd {
     local abs_wheelhouse=$1
-    pip wheel $(pip_opts) -w $abs_wheelhouse --no-deps .
+    pip wheel $(pip_opts) -w $abs_wheelhouse --no-build-isolation --no-deps .
 }
 
 function bdist_wheel_cmd {
