@@ -31,7 +31,6 @@ echo "::group::Get code of project: $REPO_DIR"
 	  cd gdal
 	  git config --global --add safe.directory "*"
 	  git checkout ${BUILD_COMMIT}
-      git checkout v3.13.3_gem_mn-contrib
   fi
   if [[ "$REPO_DIR" == "psutil" ]]; then
 	  git clone https://github.com/gem/psutil.git
