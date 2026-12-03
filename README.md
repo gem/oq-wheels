@@ -24,6 +24,9 @@ Those distributions, or "wheels", include GDAL, Fiona, pyproj, geopandas and pyo
    > git add <version_file>
    > git commit -m "Bump version to v0.13.0+gemYYMMDD"
    > ```
+   >
+   > **Important (`gdal`):**: https://github.com/OSGeo/gdal/compare/v3.13.3...gem:gdal:v3.13.3_gem?expand=1
+  
 
 5. **Create a new tag** appending `+gemYYMMDD` (e.g., `v0.13.0+gem261127`):
    ```bash
