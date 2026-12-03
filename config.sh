@@ -419,6 +419,9 @@ function build_wheel_cmd {
         pip install $(pip_opts) $BUILD_DEPENDS
     fi
 	if [ "$REPO_DIR" == "Fiona" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
+        ls -lrt
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
