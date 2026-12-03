@@ -424,11 +424,13 @@ function build_wheel_cmd {
 	if [ "$REPO_DIR" == "gdal" ]; then
 	   cd swig/python
        if [ -n "$IS_OSX" ]; then
-	      sudo $cmd $wheelhouse
-       else  # manylinux
-	      $cmd $wheelhouse
+           sudo rm -rf gdal-utils/GDAL.egg-info GDAL.egg-info
+           sudo chown -R "$(whoami)":staff /Users/runner/work/oq-wheels/oq-wheels/gdal/build/swig/python
+           $cmd "$wheelhouse"
+       else
+           $cmd "$wheelhouse"
        fi
-	fi
+    fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
 	fi
