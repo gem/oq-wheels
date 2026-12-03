@@ -435,12 +435,16 @@ function build_wheel_cmd {
        fi
     fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
     	(cd $repo_dir && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "psutil" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "pyogrio" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
         # setting git safe directory is required for properly building wheels when
         # git >= 2.35.3
         echo "=== env vars for pyogrio wheel build ==="
@@ -452,11 +456,15 @@ function build_wheel_cmd {
 		(cd $repo_dir &&  git config --global --add safe.directory "*" && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "geopandas" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
         # setting git safe directory is required for properly building wheels when
         # git >= 2.35.3
 		(cd $repo_dir &&  git config --global --add safe.directory "*" && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "rasterio" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
        (cd $repo_dir &&  git config --global --add safe.directory "*" && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
     if [ -n "$IS_OSX" ]; then
