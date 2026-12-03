@@ -423,7 +423,11 @@ function build_wheel_cmd {
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
 	   cd swig/python
-	   $cmd $wheelhouse
+       if [ -n "$IS_OSX" ]; then
+	      sudo $cmd $wheelhouse
+       else  # manylinux
+	      $cmd $wheelhouse
+       fi
 	fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
