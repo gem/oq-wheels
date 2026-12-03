@@ -16,14 +16,14 @@ echo "::group::Get code of project: $REPO_DIR"
   fi
   if [[ "$REPO_DIR" == "Fiona" ]]; then
 	  git clone https://github.com/gem/Fiona.git
-	  git config --global --add safe.directory "*"
 	  cd Fiona
+	  git config --global --add safe.directory "*"
 	  git checkout ${BUILD_COMMIT}
   fi
   if [[ "$REPO_DIR" == "pyproj" ]]; then
 	  git clone https://github.com/gem/pyproj.git
-	  git config --global --add safe.directory "*"
 	  cd pyproj
+	  git config --global --add safe.directory "*"
 	  git checkout ${BUILD_COMMIT}
   fi
   if [[ "$REPO_DIR" == "gdal" ]]; then
