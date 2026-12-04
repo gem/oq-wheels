@@ -329,6 +329,7 @@ function build_gdal {
         strip -v --strip-unneeded ${BUILD_PREFIX}/lib64/libgdal.so.* || true
     fi
     touch gdal-stamp
+    cd "$cur_dir"
 }
 
 
@@ -425,7 +426,7 @@ function build_wheel_cmd {
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
-	   cd swig/python
+	   cd $repo_dir/build/swig/python
        if [ -n "$IS_OSX" ]; then
            sudo rm -rf gdal-utils/GDAL.egg-info GDAL.egg-info
            sudo chown -R "$(whoami)":staff /Users/runner/work/oq-wheels/oq-wheels/gdal/build/swig/python
