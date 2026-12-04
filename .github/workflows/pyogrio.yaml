@@ -8,7 +8,7 @@ on:
         description: "tmate debugging enabled"
         required: false
         default: false
-  pull_request:
+  #pull_request:
 env:
   WHEEL_SDIR: wheelhouse
 jobs:
@@ -19,15 +19,15 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15]
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.13", "3.14"]
         platform: ["arm64"]
     env:
       REPO_DIR: pyogrio
-      BUILD_COMMIT: v0.13.0
+      BUILD_COMMIT: v0.13.0+gem261118
       WHEEL_SDIR: wheelhouse
       PLAT: "${{ matrix.platform }}"
       MB_PYTHON_VERSION: "${{ matrix.python }}"
-      BUILD_DEPENDS: "wheel numpy==2.4.6 build pip==25.2 Cython==3.1.4 setuptools==80.9.0 tomli==2.2.1 versioneer[toml]==0.28"
+      BUILD_DEPENDS: "wheel hatchling numpy==2.4.6 shapely==2.2.0 pyproj==3.8.0 build pip==26.3 Cython==3.1.4 setuptools==80.9.0 tomli==2.2.1 versioneer[toml]==0.28"
       TRAVIS_OS_NAME: ${{ matrix.os-name }}
     steps:
       - uses: actions/checkout@v6
@@ -51,16 +51,16 @@ jobs:
       fail-fast: false
       matrix:
         os: ["ubuntu-24.04"]
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.13", "3.14"]
         platform: ["x86_64"]
     env:
       REPO_DIR: pyogrio
-      BUILD_COMMIT: v0.13.0
+      BUILD_COMMIT: v0.13.0+gem261118
       WHEEL_SDIR: wheelhouse
       PLAT: "${{ matrix.platform }}"
       MB_PYTHON_VERSION: "${{ matrix.python }}"
       MB_ML_VER: "_2_28"
-      BUILD_DEPENDS: "wheel numpy==2.4.6 build pip==25.2 Cython==3.1.4 setuptools==80.9.0 tomli==2.2.1 versioneer[toml]==0.28"
+      BUILD_DEPENDS: "wheel hatchling numpy==2.4.6 shapely==2.2.0 pyproj==3.8.0 build pip==26.3 Cython==3.1.4 setuptools==80.9.0 tomli==2.2.1 versioneer[toml]==0.28"
       TRAVIS_OS_NAME: ${{ matrix.os-name }}
     steps:
       - uses: actions/checkout@v6

@@ -254,20 +254,28 @@ function build_gdal {
         echo -e "/usr/local/lib64\n/usr/local/lib" > /etc/ld.so.conf.d/usr-local.conf
         ldconfig
     fi
-
     EXPAT_PREFIX=$BUILD_PREFIX
     CFLAGS="$CFLAGS -DPROJ_RENAME_SYMBOLS -g -O2"
     CXXFLAGS="$CXXFLAGS -DPROJ_RENAME_SYMBOLS -DPROJ_INTERNAL_CPP_NAMESPACE -g -O2"
-
-   # if [ -n "$IS_OSX" ]; then
-   #     GEOS_CONFIG="-DGDAL_USE_GEOS=OFF"
-   # else
-   #     GEOS_CONFIG="-DGDAL_USE_GEOS=ON"
-   # fi
-
+    if [ -n "$IS_OSX" ]; then
+        brew install swig
+    fi
+    local py_exe
+    py_exe=$(python -c "import sys; print(sys.executable)")
+    "$py_exe" -m ensurepip --upgrade && "$py_exe" -m pip install --upgrade setuptools wheel numpy==2.4.6
+	local cur_dir
+    cur_dir=$(pwd)
+    echo "valore di py_exe ${py_exe} e folder ${cur_dir}"
+    ls -lrt
     local cmake=cmake
-    fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
-    (cd gdal-${GDAL_VERSION}
+	if [ "$REPO_DIR" == "gdal" ]; then
+		export GDAL==${GDAL_VERSION}
+		cd gdal
+    else
+	   export GDAL==${GDAL_VERSION}
+       fetch_unpack http://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz
+       cd gdal-${GDAL_VERSION}
+	fi
 	mkdir build
 	cd build
 	# build using cmake
@@ -297,7 +305,13 @@ function build_gdal {
     -DGDAL_ENABLE_DRIVER_PNG=ON \
     -DGDAL_ENABLE_DRIVER_OGCAPI=OFF \
     -DOGR_ENABLE_DRIVER_GPKG=ON \
-    -DBUILD_PYTHON_BINDINGS=OFF \
+    -DBUILD_PYTHON_BINDINGS=ON \
+    -DPython_EXECUTABLE="${py_exe}" \
+    -DPython3_EXECUTABLE="${py_exe}" \
+    -DPython_FIND_VIRTUALENV=FIRST \
+    -DPython3_FIND_VIRTUALENV=FIRST \
+    -DPython_FIND_FRAMEWORK=NEVER \
+    -DPython3_FIND_FRAMEWORK=NEVER \
     -DBUILD_JAVA_BINDINGS=OFF \
     -DBUILD_CSHARP_BINDINGS=OFF \
     -DGDAL_USE_SFCGAL=OFF \
@@ -309,14 +323,13 @@ function build_gdal {
     -DGDAL_USE_NETCDF=ON \
     -DGDAL_ENABLE_DRIVER_NETCDF=ON
     cmake --build . -j4
-    (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi))
-    if [ -n "$IS_OSX" ]; then
-        :
-    else
+    (if [ -n "$IS_OSX" ]; then sudo cmake --install . ; else cmake --install .; fi)
+    if [ -z "$IS_OSX" ]; then
 	    strip -v --strip-unneeded ${BUILD_PREFIX}/lib/libgdal.so.* || true
         strip -v --strip-unneeded ${BUILD_PREFIX}/lib64/libgdal.so.* || true
     fi
     touch gdal-stamp
+    cd "$cur_dir"
 }
 
 
@@ -342,15 +355,7 @@ function pre_build {
         build_sqlite
         build_tiff
         build_proj
-        if [[ "$REPO_DIR" != "pyproj" ]] ; then
-          build_jpeg
-          build_libpng
-          build_jsonc
-          build_expat
-          build_geos
-          build_gdal
-        fi
-        if [[ "$REPO_DIR" != "geopandas" ]] ; then
+        if [[ "$REPO_DIR" != "pyproj" && "$REPO_DIR" != "geopandas" ]]; then
           build_jpeg
           build_libpng
           build_jsonc
@@ -405,6 +410,8 @@ function build_wheel_cmd {
     #start_spinner
     if [ -n "$(is_function "pre_build")" ]; then pre_build; fi
     #stop_spinner
+    PIP_NO_BUILD_ISOLATION=1
+    export PIP_NO_BUILD_ISOLATION=1
     pip install -U pip
     pip install -U build
 	echo "REPO_DIR:: $REPO_DIR"
@@ -413,22 +420,32 @@ function build_wheel_cmd {
         pip install $(pip_opts) $BUILD_DEPENDS
     fi
 	if [ "$REPO_DIR" == "Fiona" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
+        ls -lrt
     	(cd $repo_dir && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
 	if [ "$REPO_DIR" == "gdal" ]; then
-		pip download GDAL==${GDAL_VERSION}
-		echo "Control the DATA"
-		tar xzvf gdal-${GDAL_VERSION}.tar.gz
-		cd gdal-${GDAL_VERSION}
-		$cmd $wheelhouse
-	fi
+	   cd $repo_dir/build/swig/python
+       if [ -n "$IS_OSX" ]; then
+           sudo rm -rf gdal-utils/GDAL.egg-info GDAL.egg-info
+           sudo chown -R "$(whoami)":staff /Users/runner/work/oq-wheels/oq-wheels/gdal/build/swig/python
+           $cmd "$wheelhouse"
+       else
+           $cmd "$wheelhouse"
+       fi
+    fi
 	if [ "$REPO_DIR" == "pyproj" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
     	(cd $repo_dir && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "psutil" ]; then
     	(cd $repo_dir && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "pyogrio" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
         # setting git safe directory is required for properly building wheels when
         # git >= 2.35.3
         echo "=== env vars for pyogrio wheel build ==="
@@ -440,11 +457,15 @@ function build_wheel_cmd {
 		(cd $repo_dir &&  git config --global --add safe.directory "*" && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "geopandas" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
         # setting git safe directory is required for properly building wheels when
         # git >= 2.35.3
 		(cd $repo_dir &&  git config --global --add safe.directory "*" && $cmd $wheelhouse)
 	fi
 	if [ "$REPO_DIR" == "rasterio" ]; then
+        local cur_dir=$(pwd)
+        echo "folder ${cur_dir}"
        (cd $repo_dir &&  git config --global --add safe.directory "*" && GDAL_VERSION=$GDAL_VERSION $cmd $wheelhouse)
     fi
     if [ -n "$IS_OSX" ]; then

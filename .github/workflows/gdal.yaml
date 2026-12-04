@@ -8,7 +8,7 @@ on:
         description: "tmate debugging enabled"
         required: false
         default: false
-  pull_request:
+#  pull_request:
 env:
   WHEEL_SDIR: wheelhouse
 jobs:
@@ -19,11 +19,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15]
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.13", "3.14"]
         platform: ["arm64"]
     env:
       REPO_DIR: gdal
-      BUILD_COMMIT: v3.13.3
+      BUILD_COMMIT: v3.13.3_gem
       WHEEL_SDIR: wheelhouse
       PLAT: "${{ matrix.platform }}"
       MB_PYTHON_VERSION: "${{ matrix.python }}"
@@ -51,11 +51,11 @@ jobs:
       fail-fast: false
       matrix:
         os: ["ubuntu-24.04"]
-        python: ["3.12", "3.13", "3.14"]
+        python: ["3.13", "3.14"]
         platform: ["x86_64"]
     env:
       REPO_DIR: gdal
-      BUILD_COMMIT: v3.13.3
+      BUILD_COMMIT: v3.13.3_gem
       WHEEL_SDIR: wheelhouse
       PLAT: "${{ matrix.platform }}"
       MB_PYTHON_VERSION: "${{ matrix.python }}"
@@ -67,6 +67,14 @@ jobs:
       - name: Get code of gdal
         run: |
           bash -x .github/workflows/build.sh
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v2
+        #if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) || (github.event_name == 'pull_request') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.debug_enabled) }}
+        with:
+          ## Shut down the server if unconnected after 60 minutes.
+          wait-timeout-minutes: 120
+          detached: true
       - name: Build Wheel of GDAL
         run: |
           bash -x .github/workflows/wheel.sh
